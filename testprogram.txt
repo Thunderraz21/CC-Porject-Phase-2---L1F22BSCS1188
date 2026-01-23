@@ -1,0 +1,69 @@
+function main() {
+    let int totalLeads <- 0;
+    let int qualifiedLeads <- 0;
+    let float avgScore <- 0.0;
+    let string campaignTitle <- "Mega Promo 2026";
+
+    print("Campaign Started:");
+    print(campaignTitle);
+
+    // Generate leads
+    leadgen("email", "social", "referral");
+
+    // Define a funnel
+    funnel leadFunnel {
+        segment ageSegment("age > 18", "engaged: true");
+        nurture("welcome_sequence");
+        track("opens", "clicks");
+    }
+
+    // Qualification logic
+    let int score <- 0;
+    loop (score < 5) {
+        print("Evaluating score:");
+        print(score);
+        if (score == 2) {
+            qualifiedLeads <- qualifiedLeads + 1;
+        }
+        score++;
+    }
+
+    // Marketing campaign with nested logic
+    campaign promoCampaign {
+        offer("free_trial", "7_days");
+        outreach("email", "push_notification");
+        
+        if (qualifiedLeads > 0) {
+            print("Qualified leads exist");
+            convert(qualifiedLeads);
+        } else {
+            print("No qualified leads");
+        }
+    }
+
+    // Automation block to upsell and track
+    automate {
+        upsell("premium_package");
+        track("upsell_attempts", "success_rate");
+    }
+
+    // Sync CRM and collect feedback
+    sync("crm_system");
+    feedback("post_campaign_survey");
+
+    // Pipeline operations
+    pipeline.add("lead_1001", "contact_data");
+    pipeline.move("lead_1001", "qualified");
+
+    // Calculate ROI using helper function
+    let float roiValue <- calculateROI(120, 550);
+    print("Estimated ROI:");
+    print(roiValue);
+
+    return;
+}
+
+function calculateROI(int cost, int revenue) {
+    let float result <- (revenue - cost) / cost * 100.0;
+    return result;
+}
